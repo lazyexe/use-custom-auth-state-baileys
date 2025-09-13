@@ -1,0 +1,15 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model DeviceAuth {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  session String
+  key     String
+  value   Json?
+
+  @@unique([session, key])
+  @@index([session])
+  @@map("device_auths")
+}
